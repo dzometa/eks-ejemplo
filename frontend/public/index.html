@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App Capa — Acceso</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="card" id="login-view">
+    <h1>Iniciar sesión</h1>
+    <p class="muted">Accede para gestionar clientes.</p>
+    <form id="login-form">
+      <label>Email
+        <input type="email" id="email" required autocomplete="username" placeholder="admin@appcapa.com" />
+      </label>
+      <label>Contraseña
+        <input type="password" id="password" required autocomplete="current-password" placeholder="••••••••" />
+      </label>
+      <button type="submit">Entrar</button>
+      <p class="error" id="login-error"></p>
+    </form>
+  </main>
+
+  <script>
+    // Si ya hay token, ir directo al panel.
+    if (localStorage.getItem('token')) {
+      window.location.href = 'clientes.html';
+    }
+
+    const form = document.getElementById('login-form');
+    const errorEl = document.getElementById('login-error');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.textContent = '';
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Error al iniciar sesión');
+
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('userEmail', data.user.email);
+        window.location.href = 'clientes.html';
+      } catch (err) {
+        errorEl.textContent = err.message;
+      }
+    });
+  </script>
+</body>
+</html>

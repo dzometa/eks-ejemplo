@@ -1,0 +1,86 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --danger: #ef4444;
+  --error: #f87171;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.muted { color: var(--muted); font-size: 0.9rem; }
+.error { color: var(--error); font-size: 0.9rem; min-height: 1.1em; display: inline-block; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.75rem;
+  margin: 1rem auto;
+  max-width: 900px;
+}
+
+#login-view { max-width: 380px; margin-top: 8vh; }
+
+h1, h2 { margin-top: 0; }
+
+label { display: block; margin: 0.75rem 0; font-size: 0.9rem; color: var(--muted); }
+
+input {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.75rem;
+  background: #0f172a;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 1rem;
+}
+input:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.6rem 1.1rem;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:hover { background: var(--primary-hover); }
+button.ghost { background: transparent; border: 1px solid var(--border); }
+button.danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+button.danger:hover { background: var(--danger); color: white; }
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+}
+.topbar > div { display: flex; align-items: center; gap: 1rem; }
+
+.container { padding: 0 1rem 2rem; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.grid .full { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+@media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); }
+th { color: var(--muted); font-weight: 600; }

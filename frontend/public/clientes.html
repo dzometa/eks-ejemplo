@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App Capa — Clientes</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <strong>App Capa · Clientes</strong>
+    <div>
+      <span class="muted" id="user-email"></span>
+      <button class="ghost" id="logout">Salir</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Registrar cliente</h2>
+      <form id="cliente-form" class="grid">
+        <label>Nombre*
+          <input id="nombre" required placeholder="Juan Pérez" />
+        </label>
+        <label>Email*
+          <input id="email" type="email" required placeholder="juan@empresa.com" />
+        </label>
+        <label>Teléfono
+          <input id="telefono" placeholder="+503 7000-0000" />
+        </label>
+        <label>Empresa
+          <input id="empresa" placeholder="Acme S.A." />
+        </label>
+        <div class="full">
+          <button type="submit">Guardar cliente</button>
+          <span class="error" id="form-error"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Clientes registrados</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Nombre</th><th>Email</th><th>Teléfono</th><th>Empresa</th><th>Alta</th><th></th></tr>
+          </thead>
+          <tbody id="clientes-body">
+            <tr><td colspan="6" class="muted">Cargando…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
